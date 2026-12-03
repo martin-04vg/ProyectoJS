@@ -7,8 +7,12 @@ function inicializar_datos() {
         new Atleta(2, "Maria", "Garcia", "Senior", 20, "Maraton", "Federación Extremadura", 7200),
         new Atleta(3, "Juan Jose", "Lopez", "Sub-16", 16, "400 metros", "Federación Andaluza", 324),
         new Atleta(4, "Jimena", "Gonzalez", "Sub-20", 21, "1500 metros", "Federación Murcia", 3003),
-        new Atleta(5, "Gonzalo", "Jimenez", "Máster", 19, "Salto de longitud", "Federación Catalana", 20),
-        new Atleta(6, "Alba", "Martin", "sub-20", 20, "100 metros", "Federación Andaluza", 19),
+        new Atleta(5, "Gonzalo", "Jimenez", "Master", 19, "Salto de longitud", "Federación Catalana", 20),
+        new Atleta(6, "Alba", "Martin", "Sub-20", 20, "100 metros", "Federación Andaluza", 19),
+        new Atleta(7, "Ventura", "Gomez", "Master", 34, "Maraton", "Federación Andaluza", 7000),
+        new Atleta(8, "Manuel", "Heredia", "Sub-20", 20, "100 metros", "Federación Andaluza", 18),
+        new Atleta(9, "Marta", "Diaz", "Sub-18", 18, "400 metros", "Federación Andaluza", 23),
+        new Atleta(10, "Juan Maria", "Navarro", "Senior", 26, "100 metros", "Federación Andaluza", 18),
     ];
 }
 
@@ -145,7 +149,7 @@ function ordenar(criterio, atletas) {
 function mostrar_info(atletas) {
     let totalInscritos = atletas.length;
     
-    let mensaje = `El total de atletas es de ${totalInscritos} y el total de atletas registrados es ${contadorAtletasRegistrados + 6}`;
+    let mensaje = `El total de atletas es de ${totalInscritos} y el total de atletas registrados es ${contadorAtletasRegistrados + 10}`;
     let msgTotal = document.getElementById("msg-info");
     msgTotal.textContent = mensaje;
 }
