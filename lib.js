@@ -151,8 +151,16 @@ function mostrar_info(atletas) {
 }
 
 //I Mejorar las marcas personales
+function mejorar_marcas_personales(atletas){
+    let mejora = window.prompt("Cuanto deseas subir la marca personal");
+    
 
+    imprimir_tabla(atletas);
+}
 //J Detectar atletas duplicados
+function eliminar_duplicados(atletas){
+
+}
 
 //K Vaciar el registro de atletas
 function vaciar_tabla() {
