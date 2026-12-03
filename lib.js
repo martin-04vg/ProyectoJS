@@ -1,3 +1,6 @@
+let contadorAtletasRegistrados = 0
+
+//A. Inicializar la página
 function inicializar_datos() {
     atletas = [
         new Atleta(1, "Juan", "Gomez", "Sub-18", 18, "100m", "Federación Andaluza", 240),
@@ -8,12 +11,6 @@ function inicializar_datos() {
         new Atleta(6, "Alba", "Martin", "sub-20", 20, "100 metros", "Federación Andaluza", 19),
     ];
 }
-
-function vaciar_tabla() {
-    const cuerpo_tabla = document.getElementById("cuerpo-tabla-atletas");
-    cuerpo_tabla.textContent = "";
-}
-
 
 function imprimir_tabla(atletas) {
     const cuerpo_tabla = document.getElementById("cuerpo-tabla-atletas");
@@ -30,7 +27,7 @@ function imprimir_tabla(atletas) {
     });
 }
 
-
+//B. Filtrar atletas por categoria
 function filtrar_atletas(atletas) {
     const categoria = document.getElementById("input-busqueda").value;
     const filtro = atletas.filter(atleta => atleta.categoria.trim().toUpperCase().includes(categoria.toUpperCase()));
@@ -44,33 +41,12 @@ function filtrar_atletas(atletas) {
     }
 }
 
+//C Mostrar todos los atletas
 function mostrar_atletas(atletas) {
     imprimir_tabla(atletas);
 }
 
-function inscribir_atleta(atletas) {
-    let dorsal = window.prompt("Introduce el dorsal: ")
-    let nombre = window.prompt("Introduce el nombre: ");
-    let apellidos = window.prompt("Introduce los apellidos: ");
-    let categoria = window.prompt("Introduce la categoria: ");
-    let edad = window.prompt("Introduce la edad: ");
-    let especialidad = window.prompt("Introduce la especialidad: ");
-    let licencia = window.prompt("Introduce la licencia: ");
-    let marcaPersonal = window.prompt("Introduce la marcaPersonal: ");
-
-    let atletaNuevo = new Atleta(dorsal, nombre, apellidos, categoria, edad, especialidad, licencia, marcaPersonal);
-    atletas.push(atletaNuevo);
-    imprimir_tabla(atletas);
-}
-
-
-function dar_de_baja(atletas) {
-    let dorsal = window.prompt("Introduce el dorsal: ");
-    let posEliminar = atletas.findIndex(atleta => atleta.dorsal == dorsal);
-    atletas.splice(posEliminar, 1);
-    imprimir_tabla(atletas);
-}
-
+//D Calcular estadísticas del club. 
 function mejor_marca(atletas) {
     let mejor_marca = [];
     mejor_marca.push(atletas.slice().sort((atl1, atl2) => atl1.marcaPersonal - atl2.marcaPersonal)[0]);
@@ -104,6 +80,32 @@ function edad_media(atletas) {
     msgEdadMedia.textContent = mensaje;
 }
 
+//E Incorporar un nuevo atleta
+function inscribir_atleta(atletas) {
+    let dorsal = window.prompt("Introduce el dorsal: ")
+    let nombre = window.prompt("Introduce el nombre: ");
+    let apellidos = window.prompt("Introduce los apellidos: ");
+    let categoria = window.prompt("Introduce la categoria: ");
+    let edad = window.prompt("Introduce la edad: ");
+    let especialidad = window.prompt("Introduce la especialidad: ");
+    let licencia = window.prompt("Introduce la licencia: ");
+    let marcaPersonal = window.prompt("Introduce la marcaPersonal: ");
+
+    let atletaNuevo = new Atleta(dorsal, nombre, apellidos, categoria, edad, especialidad, licencia, marcaPersonal);
+    contadorAtletasRegistrados++;
+    atletas.push(atletaNuevo);
+    imprimir_tabla(atletas);
+}
+
+//F Dar de baja a un atleta
+function dar_de_baja(atletas) {
+    let dorsal = window.prompt("Introduce el dorsal: ");
+    let posEliminar = atletas.findIndex(atleta => atleta.dorsal == dorsal);
+    atletas.splice(posEliminar, 1);
+    imprimir_tabla(atletas);
+}
+
+//G Ordernar los atletas
 function ordenar(criterio, atletas) {
     switch (criterio) {
         case "dorsal":
@@ -137,4 +139,23 @@ function ordenar(criterio, atletas) {
 
     imprimir_tabla(atletas);
 
+}
+
+//H Mostrar información del listado
+function mostrar_info(atletas) {
+    let totalInscritos = atletas.length;
+    
+    let mensaje = `El total de atletas es de ${totalInscritos} y el total de atletas registrados es ${contadorAtletasRegistrados + 6}`;
+    let msgTotal = document.getElementById("msg-info");
+    msgTotal.textContent = mensaje;
+}
+
+//I Mejorar las marcas personales
+
+//J Detectar atletas duplicados
+
+//K Vaciar el registro de atletas
+function vaciar_tabla() {
+    const cuerpo_tabla = document.getElementById("cuerpo-tabla-atletas");
+    cuerpo_tabla.textContent = "";
 }
